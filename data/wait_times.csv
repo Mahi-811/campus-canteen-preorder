@@ -1,0 +1,73 @@
+sample_id,phase,sample_date,slot_id,wait_minutes,notes
+WT-001,baseline,2026-10-26,S04,11.0,Manual stopwatch queue-to-handover
+WT-002,baseline,2026-10-27,S03,7.1,Manual stopwatch queue-to-handover
+WT-003,baseline,2026-10-28,S04,10.9,Manual stopwatch queue-to-handover
+WT-004,baseline,2026-10-29,S04,12.6,Manual stopwatch queue-to-handover
+WT-005,baseline,2026-10-30,S03,12.5,Manual stopwatch queue-to-handover
+WT-006,baseline,2026-10-26,S04,11.9,Manual stopwatch queue-to-handover
+WT-007,baseline,2026-10-27,S03,13.5,Manual stopwatch queue-to-handover
+WT-008,baseline,2026-10-28,S02,11.9,Manual stopwatch queue-to-handover
+WT-009,baseline,2026-10-29,S05,8.6,Manual stopwatch queue-to-handover
+WT-010,baseline,2026-10-30,S05,8.3,Manual stopwatch queue-to-handover
+WT-011,baseline,2026-10-26,S05,5.1,Manual stopwatch queue-to-handover
+WT-012,baseline,2026-10-27,S04,9.6,Manual stopwatch queue-to-handover
+WT-013,baseline,2026-10-28,S03,12.1,Manual stopwatch queue-to-handover
+WT-014,baseline,2026-10-29,S04,12.0,Manual stopwatch queue-to-handover
+WT-015,baseline,2026-10-30,S05,10.2,Manual stopwatch queue-to-handover
+WT-016,baseline,2026-10-26,S06,5.2,Manual stopwatch queue-to-handover
+WT-017,baseline,2026-10-27,S04,8.9,Manual stopwatch queue-to-handover
+WT-018,baseline,2026-10-28,S03,12.9,Manual stopwatch queue-to-handover
+WT-019,baseline,2026-10-29,S04,10.8,Manual stopwatch queue-to-handover
+WT-020,baseline,2026-10-30,S05,8.8,Manual stopwatch queue-to-handover
+WT-021,baseline,2026-10-26,S03,10.8,Manual stopwatch queue-to-handover
+WT-022,baseline,2026-10-27,S05,4.9,Manual stopwatch queue-to-handover
+WT-023,baseline,2026-10-28,S05,11.8,Manual stopwatch queue-to-handover
+WT-024,baseline,2026-10-29,S04,10.0,Manual stopwatch queue-to-handover
+WT-025,baseline,2026-10-30,S04,15.6,Manual stopwatch queue-to-handover
+WT-026,baseline,2026-10-26,S05,8.6,Manual stopwatch queue-to-handover
+WT-027,baseline,2026-10-27,S03,12.1,Manual stopwatch queue-to-handover
+WT-028,baseline,2026-10-28,S03,13.7,Manual stopwatch queue-to-handover
+WT-029,baseline,2026-10-29,S03,15.0,Manual stopwatch queue-to-handover
+WT-030,baseline,2026-10-30,S04,10.8,Manual stopwatch queue-to-handover
+WT-031,baseline,2026-10-26,S03,12.6,Manual stopwatch queue-to-handover
+WT-032,baseline,2026-10-27,S02,10.2,Manual stopwatch queue-to-handover
+WT-033,baseline,2026-10-28,S05,8.3,Manual stopwatch queue-to-handover
+WT-034,baseline,2026-10-29,S03,12.8,Manual stopwatch queue-to-handover
+WT-035,baseline,2026-10-30,S03,9.9,Manual stopwatch queue-to-handover
+WT-036,baseline,2026-10-26,S04,6.9,Manual stopwatch queue-to-handover
+WT-037,pilot_preorder,2026-11-02,S02,3.8,Manual stopwatch pickup arrival-to-handover
+WT-038,pilot_preorder,2026-11-03,S04,4.5,Manual stopwatch pickup arrival-to-handover
+WT-039,pilot_preorder,2026-11-04,S04,4.0,Manual stopwatch pickup arrival-to-handover
+WT-040,pilot_preorder,2026-11-05,S04,6.2,Manual stopwatch pickup arrival-to-handover
+WT-041,pilot_preorder,2026-11-06,S04,4.0,Manual stopwatch pickup arrival-to-handover
+WT-042,pilot_preorder,2026-11-09,S02,5.3,Manual stopwatch pickup arrival-to-handover
+WT-043,pilot_preorder,2026-11-10,S04,3.9,Manual stopwatch pickup arrival-to-handover
+WT-044,pilot_preorder,2026-11-11,S04,6.2,Manual stopwatch pickup arrival-to-handover
+WT-045,pilot_preorder,2026-11-12,S04,5.6,Manual stopwatch pickup arrival-to-handover
+WT-046,pilot_preorder,2026-11-13,S04,4.7,Manual stopwatch pickup arrival-to-handover
+WT-047,pilot_preorder,2026-11-02,S02,2.8,Manual stopwatch pickup arrival-to-handover
+WT-048,pilot_preorder,2026-11-03,S02,3.9,Manual stopwatch pickup arrival-to-handover
+WT-049,pilot_preorder,2026-11-04,S03,4.2,Manual stopwatch pickup arrival-to-handover
+WT-050,pilot_preorder,2026-11-05,S05,3.2,Manual stopwatch pickup arrival-to-handover
+WT-051,pilot_preorder,2026-11-06,S03,2.8,Manual stopwatch pickup arrival-to-handover
+WT-052,pilot_preorder,2026-11-09,S04,5.7,Manual stopwatch pickup arrival-to-handover
+WT-053,pilot_preorder,2026-11-10,S05,3.3,Manual stopwatch pickup arrival-to-handover
+WT-054,pilot_preorder,2026-11-11,S05,2.6,Manual stopwatch pickup arrival-to-handover
+WT-055,pilot_preorder,2026-11-12,S02,6.0,Manual stopwatch pickup arrival-to-handover
+WT-056,pilot_preorder,2026-11-13,S05,3.4,Manual stopwatch pickup arrival-to-handover
+WT-057,pilot_preorder,2026-11-02,S04,2.5,Manual stopwatch pickup arrival-to-handover
+WT-058,pilot_preorder,2026-11-03,S03,3.4,Manual stopwatch pickup arrival-to-handover
+WT-059,pilot_preorder,2026-11-04,S02,4.2,Manual stopwatch pickup arrival-to-handover
+WT-060,pilot_preorder,2026-11-05,S05,3.3,Manual stopwatch pickup arrival-to-handover
+WT-061,pilot_preorder,2026-11-06,S04,5.7,Manual stopwatch pickup arrival-to-handover
+WT-062,pilot_preorder,2026-11-09,S02,1.0,Manual stopwatch pickup arrival-to-handover
+WT-063,pilot_preorder,2026-11-10,S05,3.2,Manual stopwatch pickup arrival-to-handover
+WT-064,pilot_preorder,2026-11-11,S04,6.0,Manual stopwatch pickup arrival-to-handover
+WT-065,pilot_preorder,2026-11-12,S03,3.9,Manual stopwatch pickup arrival-to-handover
+WT-066,pilot_preorder,2026-11-13,S03,5.4,Manual stopwatch pickup arrival-to-handover
+WT-067,pilot_preorder,2026-11-02,S03,3.7,Manual stopwatch pickup arrival-to-handover
+WT-068,pilot_preorder,2026-11-03,S04,4.3,Manual stopwatch pickup arrival-to-handover
+WT-069,pilot_preorder,2026-11-04,S06,1.9,Manual stopwatch pickup arrival-to-handover
+WT-070,pilot_preorder,2026-11-05,S05,4.8,Manual stopwatch pickup arrival-to-handover
+WT-071,pilot_preorder,2026-11-06,S05,3.2,Manual stopwatch pickup arrival-to-handover
+WT-072,pilot_preorder,2026-11-09,S03,5.0,Manual stopwatch pickup arrival-to-handover

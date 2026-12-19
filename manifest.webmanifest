@@ -1,0 +1,10 @@
+{
+  "name": "Campus Canteen Pre-Order",
+  "short_name": "Canteen",
+  "description": "Pre-order campus canteen food and pick up in a scheduled break slot.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F8F7F4",
+  "theme_color": "#1F6E5C",
+  "orientation": "portrait-primary"
+}

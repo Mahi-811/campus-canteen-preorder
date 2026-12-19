@@ -1,0 +1,213 @@
+{
+  "data_notice": "Simulated 2-week anonymized pilot dataset (seed=42) for MVP verification.",
+  "unique_users": 28,
+  "total_orders": 84,
+  "collected_orders": 68,
+  "no_show_orders": 8,
+  "cancelled_orders": 8,
+  "repeat_users": 22,
+  "repeat_rate_pct": 78.6,
+  "no_show_rate_pct": 9.5,
+  "cancellation_rate_pct": 9.5,
+  "baseline_avg_wait_min": 10.5,
+  "baseline_median_wait_min": 10.8,
+  "baseline_samples": 36,
+  "pilot_avg_wait_min": 4.1,
+  "pilot_median_wait_min": 3.95,
+  "pilot_samples": 36,
+  "wait_reduction_pct": 61.0,
+  "welch_test": {
+    "mean_diff": 6.4,
+    "se": 0.485,
+    "t_stat": 13.19,
+    "df": 50.5,
+    "p_value_approx": 9.61145033756416e-40,
+    "ci_95_low": 5.43,
+    "ci_95_high": 7.36
+  },
+  "avg_rating": 3.9,
+  "rating_responses": 39,
+  "rating_distribution": {
+    "1": 1,
+    "2": 2,
+    "3": 7,
+    "4": 19,
+    "5": 10
+  },
+  "collected_revenue_inr": 6095,
+  "avg_order_value_inr": 87.9,
+  "upi_share_pct": 73.8,
+  "survey_responses": 12,
+  "survey_avg_wait_min": 9.8,
+  "survey_yes_pct": 83.3,
+  "orders_by_slot": [
+    {
+      "slot_id": "S01",
+      "start_time": "10:15",
+      "label": "Morning Break",
+      "orders": 12,
+      "capacity": 10
+    },
+    {
+      "slot_id": "S02",
+      "start_time": "11:20",
+      "label": "Mid-Morning Break",
+      "orders": 12,
+      "capacity": 12
+    },
+    {
+      "slot_id": "S03",
+      "start_time": "12:10",
+      "label": "Lunch Slot 1",
+      "orders": 22,
+      "capacity": 15
+    },
+    {
+      "slot_id": "S04",
+      "start_time": "12:20",
+      "label": "Lunch Slot 2",
+      "orders": 14,
+      "capacity": 15
+    },
+    {
+      "slot_id": "S05",
+      "start_time": "13:15",
+      "label": "Lunch Slot 3",
+      "orders": 10,
+      "capacity": 15
+    },
+    {
+      "slot_id": "S06",
+      "start_time": "15:20",
+      "label": "Afternoon Break",
+      "orders": 14,
+      "capacity": 10
+    }
+  ],
+  "wait_by_slot": [
+    {
+      "slot_id": "S02",
+      "start_time": "11:20",
+      "baseline": 11.05,
+      "pilot": 3.86
+    },
+    {
+      "slot_id": "S03",
+      "start_time": "12:10",
+      "baseline": 12.08,
+      "pilot": 4.06
+    },
+    {
+      "slot_id": "S04",
+      "start_time": "12:20",
+      "baseline": 10.92,
+      "pilot": 4.87
+    },
+    {
+      "slot_id": "S05",
+      "start_time": "13:15",
+      "baseline": 8.29,
+      "pilot": 3.38
+    },
+    {
+      "slot_id": "S06",
+      "start_time": "15:20",
+      "baseline": 5.2,
+      "pilot": 1.9
+    }
+  ],
+  "daily_orders": [
+    {
+      "date": "2026-11-02",
+      "total": 5,
+      "collected": 4
+    },
+    {
+      "date": "2026-11-03",
+      "total": 6,
+      "collected": 4
+    },
+    {
+      "date": "2026-11-04",
+      "total": 7,
+      "collected": 5
+    },
+    {
+      "date": "2026-11-05",
+      "total": 8,
+      "collected": 7
+    },
+    {
+      "date": "2026-11-06",
+      "total": 9,
+      "collected": 7
+    },
+    {
+      "date": "2026-11-09",
+      "total": 10,
+      "collected": 9
+    },
+    {
+      "date": "2026-11-10",
+      "total": 11,
+      "collected": 10
+    },
+    {
+      "date": "2026-11-11",
+      "total": 10,
+      "collected": 6
+    },
+    {
+      "date": "2026-11-12",
+      "total": 9,
+      "collected": 9
+    },
+    {
+      "date": "2026-11-13",
+      "total": 9,
+      "collected": 7
+    }
+  ],
+  "top_items": [
+    {
+      "name": "Masala Chai",
+      "category": "Beverages",
+      "quantity": 24
+    },
+    {
+      "name": "Veg Maggi",
+      "category": "Quick Bites",
+      "quantity": 24
+    },
+    {
+      "name": "Veg Puff",
+      "category": "Snacks",
+      "quantity": 21
+    },
+    {
+      "name": "Rajma Chawal Bowl",
+      "category": "Meals",
+      "quantity": 17
+    },
+    {
+      "name": "Masala Dosa",
+      "category": "Meals",
+      "quantity": 17
+    },
+    {
+      "name": "Bread Pakora",
+      "category": "Snacks",
+      "quantity": 15
+    },
+    {
+      "name": "Samosa Plate (2 pcs)",
+      "category": "Snacks",
+      "quantity": 14
+    },
+    {
+      "name": "Grilled Cheese Sandwich",
+      "category": "Snacks",
+      "quantity": 13
+    }
+  ]
+}

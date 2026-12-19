@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Campus Canteen Pre-Order — Skip the Lecture Break Queue</title>
+  <meta name="description" content="Mobile-first campus canteen pre-ordering system with pickup slot scheduling, live operator board, and pilot analytics." />
+  <meta name="theme-color" content="#1F6E5C" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" role="banner">
+        <div class="brand-mark" aria-hidden="true">CC</div>
+        <div>
+          <h1 class="brand-title">Campus Canteen</h1>
+          <p class="brand-sub">Pre-Order &amp; Slot Pickup</p>
+        </div>
+      </div>
+
+      <nav class="role-tabs" aria-label="Workspace view">
+        <button class="role-tab active" data-view="student" type="button">Student</button>
+        <button class="role-tab" data-view="operator" type="button">Operator</button>
+        <button class="role-tab" data-view="admin" type="button">Admin</button>
+        <a class="role-tab role-link" href="dashboard/index.html" title="Open standalone analytics dashboard">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mode-banner" id="modeBanner">
+    <span><strong>Demo Mode:</strong> Data is stored locally in your browser with simulated pilot seed data. Connect a Google Sheet in Admin settings for multi-device use.</span>
+    <button type="button" class="banner-close" id="dismissBannerBtn" aria-label="Dismiss notice">Dismiss</button>
+  </div>
+
+  <main class="app-main" id="appRoot" aria-live="polite"></main>
+
+  <div id="modalRoot" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+  <div id="toastRoot" class="toast-root" aria-live="assertive"></div>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span>Pay at pickup: Cash or UPI. No online payment data collected.</span>
+      <span class="footer-links">
+        <a href="dashboard/index.html">Analytics Dashboard</a>
+        <span>·</span>
+        <a href="https://github.com/Mahi-811/campus-canteen-preorder" target="_blank" rel="noopener">GitHub Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/student.js"></script>
+  <script src="js/operator.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+response_id,year_group,peak_break,typical_wait_min,would_use_preorder,top_pain_point,top_requested_feature
+SR01,2nd Year,12:10-12:30,12,Yes,Queue length,Clear pickup time
+SR02,3rd Year,12:10-12:30,10,Yes,Missed lectures,Under 1 min checkout
+SR03,1st Year,11:20-11:30,7,Yes,Crowd confusion,Menu availability
+SR04,3rd Year,12:10-12:30,15,Yes,Queue length,UPI at pickup
+SR05,2nd Year,13:15-13:25,9,Maybe,Sold-out items,Order status updates
+SR06,4th Year,12:10-12:30,11,Yes,Queue length,Fast reorder
+SR07,2nd Year,10:15-10:25,6,Yes,No time to eat,Fixed slot guarantee
+SR08,1st Year,12:10-12:30,13,Yes,Queue length,Simple mobile page
+SR09,3rd Year,13:15-13:25,8,Yes,Unpredictable wait,Cancel option
+SR10,4th Year,15:20-15:30,6,Maybe,Payment change,Cash or UPI
+SR11,2nd Year,12:10-12:30,11,Yes,Missed lectures,Order ID receipt
+SR12,3rd Year,12:10-12:30,10,Yes,Queue length,Live sold-out tags

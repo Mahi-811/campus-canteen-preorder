@@ -1,0 +1,13 @@
+item_id,name,category,price,available
+M01,Masala Chai,Beverages,15,True
+M02,Cold Coffee,Beverages,45,True
+M03,Veg Puff,Snacks,20,True
+M04,Samosa Plate (2 pcs),Snacks,25,True
+M05,Bread Pakora,Snacks,30,True
+M06,Grilled Cheese Sandwich,Snacks,55,True
+M07,Veg Maggi,Quick Bites,40,True
+M08,Paneer Roll,Quick Bites,65,True
+M09,Chole Bhature,Meals,70,True
+M10,Rajma Chawal Bowl,Meals,65,True
+M11,Masala Dosa,Meals,60,True
+M12,Lemon Soda,Beverages,25,False

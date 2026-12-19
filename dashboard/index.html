@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilot Analytics Dashboard — Campus Canteen Pre-Order</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --card: #ffffff;
+      --text: #1b2421;
+      --muted: #5a6560;
+      --border: #e3dfd7;
+      --teal: #1f6e5c;
+      --teal-soft: #e3f1ed;
+      --slate: #94a3b8;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --red: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0; font-size: 19px; }
+    .sub { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: #fff;
+    }
+    .btn-primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+    .notice {
+      max-width: 1100px;
+      margin: 16px auto 0;
+      padding: 10px 14px;
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: #78350f;
+    }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 20px 48px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .kpi-val { font-size: 28px; font-weight: 800; margin: 4px 0; }
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .pill-pass { background: var(--green-soft); color: var(--green); }
+    .pill-miss { background: var(--amber-soft); color: var(--amber); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 15.5px;
+    }
+    .card .meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 118px 1fr 48px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+      font-size: 12.5px;
+    }
+    .bar-track {
+      height: 16px;
+      background: #efede7;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--teal);
+      border-radius: 6px;
+    }
+    .bar-fill-gray {
+      background: var(--slate);
+    }
+    .dual-bar {
+      margin-bottom: 11px;
+      font-size: 12.5px;
+    }
+    .dual-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+    .mini-track {
+      height: 10px;
+      background: #efede7;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 3px;
+    }
+    .legend {
+      display: flex;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: #f3f1ec; color: var(--muted); font-size: 12px; }
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Campus Canteen Pre-Order — Pilot Analytics Dashboard</h1>
+        <p class="sub">Two-week evaluation view aligned with SRS Section B5 success metrics</p>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <a class="btn btn-primary" href="../index.html">Open Live MVP</a>
+        <a class="btn" href="https://github.com/Mahi-811/campus-canteen-preorder/tree/main/data" target="_blank" rel="noopener">CSV Exports</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="notice">
+    <strong>Transparency Note:</strong> Metrics displayed here come from the anonymized, simulated 2-week pilot dataset (<code>seed=42</code> in <code>analysis/generate_data.py</code>) used to validate the analytics pipeline. Replace <code>data/*.csv</code> and re-run <code>python analysis/analyze_pilot.py</code> to refresh with live campus pilot data.
+  </div>
+
+  <main id="dashRoot">
+    <p style="color:var(--muted);">Loading metrics...</p>
+  </main>
+
+  <script>
+    const FALLBACK_METRICS = {
+      unique_users: 28,
+      total_orders: 84,
+      collected_orders: 68,
+      no_show_orders: 8,
+      cancelled_orders: 8,
+      repeat_users: 22,
+      repeat_rate_pct: 78.6,
+      no_show_rate_pct: 9.5,
+      cancellation_rate_pct: 9.5,
+      baseline_avg_wait_min: 10.5,
+      baseline_median_wait_min: 10.8,
+      baseline_samples: 36,
+      pilot_avg_wait_min: 4.1,
+      pilot_median_wait_min: 3.95,
+      pilot_samples: 36,
+      wait_reduction_pct: 61.0,
+      welch_test: { mean_diff: 6.4, t_stat: 13.19, df: 50.5, ci_95_low: 5.43, ci_95_high: 7.36 },
+      avg_rating: 3.9,
+      rating_responses: 39,
+      rating_distribution: { "1": 1, "2": 2, "3": 7, "4": 19, "5": 10 },
+      collected_revenue_inr: 6095,
+      avg_order_value_inr: 87.9,
+      upi_share_pct: 73.8,
+      orders_by_slot: [
+        { slot_id: "S01", start_time: "10:15", label: "Morning Break", orders: 12, capacity: 10 },
+        { slot_id: "S02", start_time: "11:20", label: "Mid-Morning Break", orders: 12, capacity: 12 },
+        { slot_id: "S03", start_time: "12:10", label: "Lunch Slot 1", orders: 22, capacity: 15 },
+        { slot_id: "S04", start_time: "12:20", label: "Lunch Slot 2", orders: 14, capacity: 15 },
+        { slot_id: "S05", start_time: "13:15", label: "Lunch Slot 3", orders: 10, capacity: 15 },
+        { slot_id: "S06", start_time: "15:20", label: "Afternoon Break", orders: 14, capacity: 10 }
+      ],
+      wait_by_slot: [
+        { slot_id: "S02", start_time: "11:20", baseline: 11.05, pilot: 3.86 },
+        { slot_id: "S03", start_time: "12:10", baseline: 12.08, pilot: 4.06 },
+        { slot_id: "S04", start_time: "12:20", baseline: 10.92, pilot: 4.87 },
+        { slot_id: "S05", start_time: "13:15", baseline: 8.29, pilot: 3.38 },
+        { slot_id: "S06", start_time: "15:20", baseline: 5.2, pilot: 1.9 }
+      ],
+      daily_orders: [
+        { date: "2026-11-02", total: 5, collected: 4 },
+        { date: "2026-11-03", total: 6, collected: 4 },
+        { date: "2026-11-04", total: 7, collected: 5 },
+        { date: "2026-11-05", total: 8, collected: 7 },
+        { date: "2026-11-06", total: 9, collected: 7 },
+        { date: "2026-11-09", total: 10, collected: 9 },
+        { date: "2026-11-10", total: 11, collected: 10 },
+        { date: "2026-11-11", total: 10, collected: 6 },
+        { date: "2026-11-12", total: 9, collected: 9 },
+        { date: "2026-11-13", total: 9, collected: 7 }
+      ],
+      top_items: [
+        { name: "Masala Chai", category: "Beverages", quantity: 24 },
+        { name: "Veg Maggi", category: "Quick Bites", quantity: 24 },
+        { name: "Veg Puff", category: "Snacks", quantity: 21 },
+        { name: "Rajma Chawal Bowl", category: "Meals", quantity: 17 },
+        { name: "Masala Dosa", category: "Meals", quantity: 17 },
+        { name: "Bread Pakora", category: "Snacks", quantity: 15 }
+      ]
+    };
+
+    function renderDailySvg(days) {
+      const w = 500, h = 190, padL = 32, padR = 16, padT = 18, padB = 34;
+      const maxVal = Math.max(...days.map(d => d.total), 12);
+      const xStep = (w - padL - padR) / Math.max(1, days.length - 1);
+      const yPos = v => h - padB - ((v / maxVal) * (h - padT - padB));
+      const ptsTotal = days.map((d, i) => `${padL + i * xStep},${yPos(d.total)}`).join(" ");
+      const ptsColl = days.map((d, i) => `${padL + i * xStep},${yPos(d.collected)}`).join(" ");
+      const area = `${padL},${h - padB} ${ptsTotal} ${padL + (days.length - 1) * xStep},${h - padB}`;
+
+      return `
+        <svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Daily orders trend">
+          ${[0, 4, 8, 12].map(t => `
+            <line x1="${padL}" y1="${yPos(t)}" x2="${w - padR}" y2="${yPos(t)}" stroke="#e5e7eb" stroke-dasharray="3,3" />
+            <text x="${padL - 8}" y="${yPos(t) + 4}" text-anchor="end" font-size="10" fill="#64748b">${t}</text>
+          `).join("")}
+          <polygon points="${area}" fill="#e3f1ed" opacity="0.85" />
+          <polyline fill="none" stroke="#1f6e5c" stroke-width="2.5" points="${ptsTotal}" />
+          <polyline fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="4,3" points="${ptsColl}" />
+          ${days.map((d, i) => `
+            <circle cx="${padL + i * xStep}" cy="${yPos(d.total)}" r="3.5" fill="#1f6e5c" />
+            <text x="${padL + i * xStep}" y="${h - 12}" text-anchor="middle" font-size="9.5" fill="#64748b">${d.date.slice(5)}</text>
+          `).join("")}
+        </svg>
+      `;
+    }
+
+    function render(m) {
+      const maxWait = Math.max(...m.wait_by_slot.map(w => w.baseline), 12);
+      const maxSlot = Math.max(...m.orders_by_slot.map(s => s.orders), 1);
+      const maxItem = Math.max(...m.top_items.map(i => i.quantity), 1);
+
+      document.getElementById("dashRoot").innerHTML = `
+        <section class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Unique Users (Adoption)</div>
+            <div class="kpi-val">${m.unique_users}</div>
+            <span class="pill ${m.unique_users >= 20 ? "pill-pass" : "pill-miss"}">Target &ge; 20 ${m.unique_users >= 20 ? "· Met" : "· Below"}</span>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Total Orders Placed</div>
+            <div class="kpi-val">${m.total_orders}</div>
+            <span class="pill ${m.total_orders >= 60 ? "pill-pass" : "pill-miss"}">Target &ge; 60 ${m.total_orders >= 60 ? "· Met" : "· Below"}</span>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Repeat User Rate</div>
+            <div class="kpi-val">${m.repeat_rate_pct}%</div>
+            <span class="pill ${m.repeat_rate_pct >= 40 ? "pill-pass" : "pill-miss"}">${m.repeat_users}/${m.unique_users} users · Target &ge; 40%</span>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Wait-Time Reduction</div>
+            <div class="kpi-val">-${m.wait_reduction_pct}%</div>
+            <span class="pill ${m.wait_reduction_pct >= 30 ? "pill-pass" : "pill-miss"}">${m.baseline_avg_wait_min} &rarr; ${m.pilot_avg_wait_min} min (Target &ge; 30%)</span>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">No-Show Rate</div>
+            <div class="kpi-val">${m.no_show_rate_pct}%</div>
+            <span class="pill ${m.no_show_rate_pct < 10 ? "pill-pass" : "pill-miss"}">${m.no_show_orders} uncollected · Target &lt; 10%</span>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Average Satisfaction Rating</div>
+            <div class="kpi-val">${m.avg_rating} / 5</div>
+            <span class="pill ${m.avg_rating >= 4.0 ? "pill-pass" : "pill-miss"}">n=${m.rating_responses} · Target &ge; 4.0 ${m.avg_rating < 4.0 ? "(Missed by 0.1)" : "(Met)"}</span>
+          </div>
+        </section>
+
+        <div class="grid-2">
+          <section class="card">
+            <h2>Before vs. After Wait Time by Slot</h2>
+            <p class="meta">Manual stopwatch samples: n=${m.baseline_samples} baseline, n=${m.pilot_samples} pre-order. Welch t=${m.welch_test.t_stat}, 95% CI [${m.welch_test.ci_95_low}, ${m.welch_test.ci_95_high}] min.</p>
+            <div class="legend">
+              <span><span class="dot" style="background:var(--slate)"></span>Baseline Queue</span>
+              <span><span class="dot" style="background:var(--teal)"></span>Pre-Order Pickup</span>
+            </div>
+            ${m.wait_by_slot.map(w => `
+              <div class="dual-bar">
+                <div class="dual-label">
+                  <span>${w.start_time} (${w.slot_id})</span>
+                  <span>${w.baseline.toFixed(1)}m &rarr; ${w.pilot.toFixed(1)}m</span>
+                </div>
+                <div class="mini-track"><div class="bar-fill bar-fill-gray" style="width:${(100 * w.baseline / maxWait).toFixed(1)}%"></div></div>
+                <div class="mini-track"><div class="bar-fill" style="width:${(100 * w.pilot / maxWait).toFixed(1)}%"></div></div>
+              </div>
+            `).join("")}
+          </section>
+
+          <section class="card">
+            <h2>Daily Order Trend (10 Working Days)</h2>
+            <p class="meta">Solid teal: total orders placed · Dashed amber: collected orders. Collected revenue: &#8377;${m.collected_revenue_inr} (${m.upi_share_pct}% UPI).</p>
+            <div class="svg-wrap">${renderDailySvg(m.daily_orders)}</div>
+          </section>
+        </div>
+
+        <div class="grid-2">
+          <section class="card">
+            <h2>Orders by Pickup Slot (10-Day Total)</h2>
+            <p class="meta">Slot capacity is per day; peak lunch window 12:10 averaged 2.2 orders/day across the simulated pilot.</p>
+            ${m.orders_by_slot.map(s => `
+              <div class="bar-row">
+                <span>${s.start_time} · ${s.slot_id}</span>
+                <div class="bar-track"><div class="bar-fill" style="width:${(100 * s.orders / maxSlot).toFixed(1)}%"></div></div>
+                <strong>${s.orders}</strong>
+              </div>
+            `).join("")}
+          </section>
+
+          <section class="card">
+            <h2>Top Ordered Items</h2>
+            <p class="meta">Total units across all simulated orders (avg order value: &#8377;${m.avg_order_value_inr}).</p>
+            ${m.top_items.map(i => `
+              <div class="bar-row">
+                <span>${i.name}</span>
+                <div class="bar-track"><div class="bar-fill" style="width:${(100 * i.quantity / maxItem).toFixed(1)}%"></div></div>
+                <strong>${i.quantity}</strong>
+              </div>
+            `).join("")}
+          </section>
+        </div>
+
+        <section class="card">
+          <h2>Statistical &amp; Operational Summary</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Value</th>
+                <th>Context</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Baseline wait (mean / median)</td><td>${m.baseline_avg_wait_min} min / ${m.baseline_median_wait_min} min</td><td>n=${m.baseline_samples} walk-in stopwatch samples</td></tr>
+              <tr><td>Pre-order wait (mean / median)</td><td>${m.pilot_avg_wait_min} min / ${m.pilot_median_wait_min} min</td><td>n=${m.pilot_samples} pickup stopwatch samples</td></tr>
+              <tr><td>Mean wait-time difference</td><td>${m.welch_test.mean_diff} min faster</td><td>95% CI: ${m.welch_test.ci_95_low} to ${m.welch_test.ci_95_high} min (df=${m.welch_test.df})</td></tr>
+              <tr><td>Order outcomes</td><td>${m.collected_orders} collected, ${m.no_show_orders} no-show, ${m.cancelled_orders} cancelled</td><td>81.0% completion rate</td></tr>
+              <tr><td>Payment mode at pickup</td><td>${m.upi_share_pct}% UPI / ${(100 - m.upi_share_pct).toFixed(1)}% Cash</td><td>No online payment data stored in MVP</td></tr>
+              <tr><td>Satisfaction rating</td><td>${m.avg_rating} / 5.0</td><td>5-star: ${m.rating_distribution["5"]}, 4-star: ${m.rating_distribution["4"]}, 3-star: ${m.rating_distribution["3"]}, 2-star: ${m.rating_distribution["2"]}, 1-star: ${m.rating_distribution["1"]}</td></tr>
+            </tbody>
+          </table>
+        </section>
+      `;
+    }
+
+    fetch("metrics.json")
+      .then(r => (r.ok ? r.json() : FALLBACK_METRICS))
+      .then(render)
+      .catch(() => render(FALLBACK_METRICS));
+  </script>
+</body>
+</html>
